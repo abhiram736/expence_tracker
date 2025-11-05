@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="container">
+      <h1>Expense Tracker</h1>
+      <p class="subtitle">Track daily expenses by category with analytics</p>
+    </header>
+
+    <main class="container grid">
+      <section class="card">
+        <h2>Add Expense</h2>
+        <form id="expense-form" autocomplete="off">
+          <div class="form-row">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+          <div class="form-row">
+            <label for="description">Description</label>
+            <input type="text" id="description" name="description" placeholder="e.g., Lunch, Fuel refill" required />
+          </div>
+          <div class="form-row two-col">
+            <div>
+              <label for="amount">Amount</label>
+              <input type="number" step="0.01" min="0" id="amount" name="amount" placeholder="0.00" required />
+            </div>
+            <div>
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="Food">Food</option>
+                <option value="Fuel">Fuel</option>
+                <option value="Travel">Travel</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <button type="submit" class="btn primary">Add Expense</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Expenses</h2>
+          <div class="filters">
+            <input type="text" id="search" placeholder="Search description..." />
+            <select id="filter-category">
+              <option value="">All categories</option>
+              <option value="Food">Food</option>
+              <option value="Fuel">Fuel</option>
+              <option value="Travel">Travel</option>
+              <option value="Groceries">Groceries</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills">Bills</option>
+              <option value="Other">Other</option>
+            </select>
+            <select id="filter-range">
+              <option value="all">All time</option>
+              <option value="this-week">This week</option>
+              <option value="this-month" selected>This month</option>
+              <option value="last-30">Last 30 days</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="expenses-table">
+            <thead>
+              <tr>
+                <th data-sort="date">Date</th>
+                <th>Description</th>
+                <th data-sort="category">Category</th>
+                <th data-sort="amount" class="num">Amount</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3" class="right">Total</td>
+                <td class="num" id="table-total">0.00</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Analytics</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-label">This Week</div><div class="kpi-value" id="kpi-week">0.00</div></div>
+          <div class="kpi"><div class="kpi-label">This Month</div><div class="kpi-value" id="kpi-month">0.00</div></div>
+          <div class="kpi"><div class="kpi-label">All Time</div><div class="kpi-value" id="kpi-all">0.00</div></div>
+        </div>
+        <div class="charts">
+          <div class="chart-card">
+            <h3>Weekly Totals (last 8 weeks)</h3>
+            <canvas id="weeklyChart" height="140"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>This Month by Category</h3>
+            <canvas id="monthCategoryChart" height="140"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container muted">
+      <small>Data is stored locally in your browser (localStorage).</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" integrity="sha256-g4Yt7nqH8lFo4jf8AiLkGKUv3n9QqjQJz+2N8Sg0Ppk=" crossorigin="anonymous"></script>
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+
